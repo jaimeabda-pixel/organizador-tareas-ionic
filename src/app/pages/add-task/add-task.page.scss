@@ -1,0 +1,75 @@
+page-add-task {
+  ion-header {
+    --ion-safe-area-top: env(safe-area-inset-top, 20px); /* Ajuste dinámico para la barra de estado */
+    ion-toolbar {
+      padding-top: var(--ion-safe-area-top); /* Mover toda la toolbar hacia abajo */
+      padding-bottom: 12px;
+      &.toolbar-blue {
+        --background: #007bff; /* Color azul para toolbar-blue, ajústalo si tienes otro */
+        --color: #fff; /* Texto blanco para contraste */
+      }
+
+      ion-buttons[slot="start"] {
+        button {
+          margin-top: 4px; /* Margen adicional para "Cancelar" */
+        }
+      }
+      ion-title {
+        margin-top: 4px; /* Margen adicional para "Nueva Tarea" */
+        text-align: center;
+        font-size: 1.5rem;
+      }
+    }
+  }
+  ion-content {
+    &.fullscreen {
+      --background: #f4f4f4; /* Fondo claro */
+      min-height: calc(100vh - env(safe-area-inset-top)); /* Ajustar altura */
+    }
+    &.ion-padding {
+      padding: 20px;
+    }
+
+    ion-item {
+      --background: #fff;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    ion-datetime {
+      padding: 10px;
+    }
+
+    ion-button {
+      --border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .error-message {
+      color: #ff4444;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+
+      &.fade-in {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    ion-content {
+      --background: #121212;
+      ion-item {
+        --background: #1e1e1e;
+      }
+      .error-message {
+        color: #ff6666;
+      }
+    }
+    ion-toolbar.toolbar-blue {
+      --background: #004085; /* Ajuste oscuro */
+    }
+  }
+}

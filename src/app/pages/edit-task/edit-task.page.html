@@ -1,0 +1,54 @@
+<ion-header translucent="true">
+  <ion-toolbar class="toolbar-blue">
+    <ion-title>Editar Tarea</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()">Cancelar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fullscreen ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input placeholder="Título" [(ngModel)]="task.titulo"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Descripción</ion-label>
+    <ion-textarea placeholder="Descripción" [(ngModel)]="task.descripcion"></ion-textarea>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Categoría</ion-label>
+    <ion-input placeholder="Categoría" [(ngModel)]="task.categoria"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Prioridad</ion-label>
+    <ion-select placeholder="Selecciona prioridad" [(ngModel)]="task.prioridad">
+      <ion-select-option value="alta">Alta</ion-select-option>
+      <ion-select-option value="media">Media</ion-select-option>
+      <ion-select-option value="baja">Baja</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Fecha de Vencimiento</ion-label>
+    <ion-datetime
+      [(ngModel)]="task.fecha_vencimiento"
+      placeholder="Selecciona una fecha"
+      display-format="DD/MM/YYYY"
+      picker-format="DD/MM/YYYY"
+    ></ion-datetime>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Estado</ion-label>
+    <ion-select [(ngModel)]="task.completada">
+      <ion-select-option [value]="true">Completada</ion-select-option>
+      <ion-select-option [value]="false">Pendiente</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-button expand="block" color="primary" (click)="updateTask()">Guardar Cambios</ion-button>
+</ion-content>

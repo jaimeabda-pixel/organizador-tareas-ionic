@@ -1,0 +1,33 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+ion-header,
+ion-toolbar {
+  padding-top: env(safe-area-inset-top);
+}
+
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: #fff;
+}
+
+ion-content {
+  --padding-top: calc(env(safe-area-inset-top) + 56px);
+  background-color: #e3f2fd !important; /* azul clarito para ver si carga */
+
+}
+
+:root {
+  --ion-color-primary: #3880ff;
+  --ion-toolbar-background: var(--ion-color-primary);
+  --ion-toolbar-color: #ffffff;
+}

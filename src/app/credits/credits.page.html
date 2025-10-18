@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button default-href="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Créditos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="credits-container">
+    <!-- Logo AIEP -->
+    <div class="logo-section">
+      <img src="assets/images/logo-aiep.svg" alt="Logo AIEP" class="logo-aiep">
+      <h1>{{ institucion }}</h1>
+    </div>
+
+    <!-- Texto de créditos -->
+    <div class="credits-text">
+      <p>Proyecto: {{ proyecto }}</p>
+      <p>Desarrollado por: {{ desarrollador }}</p>
+      <p>Año: {{ anio }}</p>
+      <p>Esta aplicación fue creada como parte de un proyecto educativo del Instituto Profesional AIEP.</p>
+      <p>© {{ anio }} AIEP. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</ion-content>

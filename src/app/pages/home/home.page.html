@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Organizador de Tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/credits">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fullscreen ion-padding">
+  <div class="home-center-block">
+    <ion-card *ngIf="tareas.length === 0" class="fade-in card-empty">
+      <ion-card-content>
+        <p class="ion-text-center card-empty-text">
+          No hay tareas aún. ¡Agrega una nueva!
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-list *ngIf="tareas.length > 0">
+      <ion-item-sliding *ngFor="let t of tareas" class="slide-card" [ngClass]="{'fade-out': t.fadeOut}">
+        <ion-item [ngClass]="[getPriorityClass(t.prioridad), t.completada ? 'completada animated' : '']">
+          <ion-label>
+            <h2>{{ t.titulo }}</h2>
+            <p>{{ t.descripcion }}</p>
+            <p *ngIf="t.fecha_vencimiento" class="due-date">Vence: {{ t.fecha_vencimiento | date:'shortDate' }}</p>
+            <div class="badges">
+              <ion-badge color="medium">{{ t.categoria }}</ion-badge>
+              <ion-badge [color]="getPriorityColor(t.prioridad)">{{ t.prioridad }}</ion-badge>
+              <ion-badge [color]="t.completada ? 'success' : 'warning'">
+                {{ t.completada ? 'Completada' : 'Pendiente' }}
+              </ion-badge>
+            </div>
+          </ion-label>
+          <ion-buttons slot="end" class="action-buttons">
+            <ion-button fill="clear" color="success" (click)="markCompletedAnimated(t)">
+              <ion-icon slot="icon-only" name="checkmark-done-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="primary" (click)="editTask(t)">
+              <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="deleteTaskAnimated(t.id!)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-item>
+      </ion-item-sliding>
+    </ion-list>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="handleFabClick()">
+      <ion-icon name="add"></ion-icon>
+      <div class="fab-badge">{{ tareas.length }}</div>
+    </ion-fab-button>
+  </ion-fab>
+
+  <div class="fab-tooltip-wrapper" *ngIf="showTooltip">
+    <div class="fab-tooltip">
+      <div class="tooltip-content">
+        <span>¡Presiona + para agregar una tarea!</span>
+      </div>
+      <div class="tooltip-arrow"></div>
+    </div>
+  </div>
+</ion-content>

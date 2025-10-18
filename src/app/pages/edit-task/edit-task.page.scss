@@ -1,0 +1,115 @@
+page-edit-task {
+  ion-header {
+    --ion-safe-area-top: env(safe-area-inset-top, 20px); /* Ajuste dinámico para la barra de estado */
+    ion-toolbar {
+      ion-buttons {
+        button {
+          margin-top: var(--ion-safe-area-top); /* Mover botones hacia abajo */
+        }
+      }
+      ion-title {
+        margin-top: var(--ion-safe-area-top); /* Mover el título hacia abajo si lo tiene */
+      }
+    }
+  }
+  ion-content {
+    --ion-safe-area-top: env(safe-area-inset-top, 0px); /* Asegurar que el contenido respete la barra */
+    padding: 20px;
+  }
+
+  /* Ajuste específico para el modal */
+  ion-modal {
+    --height: auto;
+    --ion-safe-area-top: env(safe-area-inset-top, 0px);
+    ion-header {
+      margin-top: var(--ion-safe-area-top); /* Mover el header del modal hacia abajo */
+    }
+  }
+}
+.toolbar-blue {
+  --background: var(--ion-color-primary);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+ion-title {
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+.fullscreen {
+  --background: #f2f2f2;
+}
+
+ion-item {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  --background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+ion-label {
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+ion-input,
+ion-textarea,
+ion-select,
+ion-datetime {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --color: #000;
+  --placeholder-color: #888;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+ion-select::part(text),
+ion-textarea::part(native),
+ion-input::part(native),
+ion-datetime::part(native) {
+  color: #000;
+}
+
+ion-button {
+  margin-top: 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+ion-button:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-color-scheme: dark) {
+  ion-content {
+    --background: #121212;
+    color: #fff;
+  }
+
+  ion-item {
+    --background: #1e1e1e;
+  }
+
+  ion-label {
+    color: #fff;
+  }
+
+  ion-input,
+  ion-textarea,
+  ion-select,
+  ion-datetime {
+    --color: #fff;
+    --placeholder-color: #aaa;
+  }
+}

@@ -1,0 +1,44 @@
+<ion-header translucent="true">
+  <ion-toolbar color="primary">
+    <ion-title>{{ task ? 'Editar Tarea' : 'Nueva Tarea' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarModal()">Cancelar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input [(ngModel)]="titulo" placeholder="Escribe el título"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Descripción</ion-label>
+    <ion-textarea [(ngModel)]="descripcion" placeholder="Escribe la descripción"></ion-textarea>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Categoría</ion-label>
+    <ion-input [(ngModel)]="categoria" placeholder="Escribe la categoría"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Prioridad</ion-label>
+    <ion-select [(ngModel)]="prioridad" placeholder="Elige prioridad">
+      <ion-select-option value="alta">Alta</ion-select-option>
+      <ion-select-option value="media">Media</ion-select-option>
+      <ion-select-option value="baja">Baja</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <div *ngIf="showError" class="error-message fade-in">
+    ⚠️ Por favor completa todos los campos antes de continuar.
+  </div>
+
+  <ion-button expand="full" class="ion-margin-top" (click)="agregarTarea()">
+    {{ task ? 'Guardar cambios' : 'Agregar Tarea' }}
+  </ion-button>
+
+</ion-content>
